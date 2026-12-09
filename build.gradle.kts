@@ -11,10 +11,10 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 
 plugins {
-  kotlin("multiplatform") version "2.4.21"
-  kotlin("plugin.serialization") version "2.4.21"
+  kotlin("multiplatform") version "2.5.0"
+  kotlin("plugin.serialization") version "2.5.0"
   id("com.vanniktech.maven.publish") version "0.37.0"
-  id("com.diffplug.spotless") version "8.11.0"
+  id("com.diffplug.spotless") version "8.12.0"
 }
 
 group = providers.environmentVariable("GROUP").orElse("com.enderdash").get()
