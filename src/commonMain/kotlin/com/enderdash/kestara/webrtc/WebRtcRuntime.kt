@@ -297,7 +297,7 @@ public class WebRtcRuntime private constructor(
         failure ?: IllegalStateException("WebRtcRuntime closed before the operation completed"),
       )
     }
-    runCatching { bridge.wakeRuntime(handle) }
+    val _ = runCatching { bridge.wakeRuntime(handle) }
     val releaseFailure = runCatching { bridge.releaseRuntime(handle) }.exceptionOrNull()
     scope.cancel()
     val finalFailure = failure ?: releaseFailure
@@ -318,7 +318,7 @@ public class WebRtcRuntime private constructor(
       return try {
         WebRtcRuntime(options, bridge, handle)
       } catch (error: Throwable) {
-        runCatching { bridge.releaseRuntime(handle) }
+        val _ = runCatching { bridge.releaseRuntime(handle) }
         throw error
       }
     }
