@@ -12,7 +12,11 @@ pre-commit:
     kotlin-format:
       glob: "*.{kt,kts}"
       files: git diff --cached --name-only --diff-filter=ACMR
-      run: ./gradlew spotlessCheck
+      run: ./gradlew spotlessCheck check
+    secrets:
+      run: |
+        command -v gitleaks >/dev/null 2>&1 || { echo 'Install Gitleaks 8.19 or later to scan staged changes.' >&2; exit 1; }
+        gitleaks git --staged --redact --no-banner
 
 commit-msg:
   commands:
@@ -25,11 +29,20 @@ commit-msg:
 
 pre-push:
   commands:
+    verify-push:
+      use_stdin: true
+      run: sh .lefthook/push.sh
+
+push-checks:
+  # The pre-push wrapper overrides this default with the actual updated paths.
+  files: git ls-files
+  commands:
     verify:
-      files: git diff --name-only @{upstream} HEAD
       glob: "*.{kt,kts,rs,toml}"
       run: ./gradlew check
     cargo-deny:
-      files: git diff --name-only @{upstream} HEAD
       glob: "{native/Cargo.toml,native/Cargo.lock,deny.toml}"
       run: cargo deny --manifest-path native/Cargo.toml --locked check
+    native-tests:
+      glob: ["native/**"]
+      run: cargo test --locked --manifest-path native/Cargo.toml
