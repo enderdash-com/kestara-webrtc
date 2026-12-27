@@ -197,11 +197,14 @@ All close operations suspend until native cleanup finishes or the configured tim
 
 ## Build and test
 
-Contributors need Java 17 and Rust 1.94.1. Run the full host verification suite:
+CI builds with JDK 25 and targets Java 17. Install rustup and the C toolchain for your platform. From the repository root, install the compiler, Clippy, and Rustfmt specified in [rust-toolchain.toml](rust-toolchain.toml) before Gradle starts parallel Cargo tasks.
 
 ```bash
+rustup toolchain install --no-self-update
 ./gradlew check
 ```
+
+For a different target, add its Rust standard library to the same toolchain first. For example, on a Linux host with an ARM64 cross compiler, run `rustup target add aarch64-unknown-linux-gnu` before `compileKotlinLinuxArm64`.
 
 Build a specific Kotlin/Native target:
 

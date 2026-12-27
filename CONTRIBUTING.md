@@ -6,11 +6,11 @@ Kestara WebRTC accepts focused bug reports and pull requests.
 
 Install these tools:
 
-- Java 17 or a newer release
-- Rust 1.94.1
+- JDK 25 to match CI. The JVM library targets Java 17.
+- rustup to install the compiler and components pinned in [rust-toolchain.toml](rust-toolchain.toml)
 - The C toolchain for each Kotlin/Native target that you build
 
-The Gradle wrapper downloads Gradle and the Kotlin/Native compiler.
+Run `rustup toolchain install --no-self-update` from the repository root before starting Gradle. Add each cross target with `rustup target add <target>` in the same directory. The Gradle wrapper downloads Gradle and the Kotlin/Native compiler.
 
 ## Verify a change
 

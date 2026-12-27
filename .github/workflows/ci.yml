@@ -34,11 +34,11 @@ jobs:
           distribution: temurin
           java-version: "25"
 
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@1.100.1
-        with:
-          components: clippy,rustfmt
-          targets: ${{ matrix.target }}
+      - name: Install the pinned Rust toolchain and target
+        shell: bash
+        run: |
+          rustup toolchain install --no-self-update
+          rustup target add ${{ matrix.target }}
 
       - name: Configure Gradle
         uses: gradle/actions/setup-gradle@v6
@@ -60,10 +60,11 @@ jobs:
           distribution: temurin
           java-version: "25"
 
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@1.100.1
-        with:
-          targets: aarch64-unknown-linux-gnu
+      - name: Install the pinned Rust toolchain and target
+        shell: bash
+        run: |
+          rustup toolchain install --no-self-update
+          rustup target add aarch64-unknown-linux-gnu
 
       - name: Install Linux ARM64 cross compiler
         run: sudo apt-get update && sudo apt-get install --yes gcc-aarch64-linux-gnu
